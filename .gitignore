@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.dll
+*.exe
+*.so
+*.pyd
+*.zip
+*.log
+*.blend*
+/dist/
+/build/
+/blender_cellocut/auto_bin/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+backend/third_party/** -text linguist-vendored
+blender_cellocut/forgepolish/** linguist-vendored
