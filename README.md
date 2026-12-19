@@ -1,3 +1,15 @@
+> **Note**:This is an **unofficial third-party plugin** that wraps
+> [CelloCut](https://github.com/rangeryx-66/CelloCut) (Apache-2.0) into
+> Blender, adding one-click WSL2 setup, attribute-aware QEM decimation,
+> retopology and polishing. It is not affiliated with or endorsed by the
+> original CelloCut authors.
+
+### Acknowledgements
+Built on **CelloCut: Constructive Watertight Remeshing via Tetrahedral Cell Cuts**
+(C Yang, Y Zeng, D Fang, et al.). Thanks to the original authors.
+- Paper: https://arxiv.org/abs/2605.17853
+- Upstream repo: https://github.com/rangeryx-66/CelloCut
+
 🎯 核心痛点 · 为什么需要它
 
 SDF 生成式模型的通病 —— 拓扑破碎:生成出来的网格普遍带着破洞、自交、非流形与薄壁歧义,看着完整,实际没法直接进管线。
