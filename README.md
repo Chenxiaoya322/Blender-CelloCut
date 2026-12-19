@@ -1,17 +1,41 @@
-# CelloCut for Blender
+🎯 核心痛点 · 为什么需要它
 
-CelloCut 把网格重建、四边面重拓扑、减面和局部抛光放在 Blender 的同一个侧栏里。可以从场景中的模型开始，也可以通过 WSL2 后端批量处理 OBJ。
+SDF 生成式模型的通病 —— 拓扑破碎:生成出来的网格普遍带着破洞、自交、非流形与薄壁歧义,看着完整,实际没法直接进管线。
+传统工具的局限 —— 修不干净:MeshLab 等主流修复工具多为局部表面修补,修完仍会残留歧义结构,并在表面留下暗斑 / 伪影,治标不治本。
+CelloCut 的优势与"甜蜜的烦恼":CelloCut 以体积划分构造性地输出干净规整、全局水密的网格,彻底绕开歧义与暗斑;但其默认结果三角面数偏大、拓扑细碎,仍需后处理才能投产。
+本插件的答案 —— 一站式闭环:在 CelloCut 水密输出之上,集成智能减面 + 重拓扑 + 抛光工具套组,一条链路把"破碎 → 水密 → 轻量化 → 规整光滑"全部解决,直接产出可用的生产级资产。
 
-## 按需求选择工具
+✨ 一键环境
 
-| 想做什么 | 在 CelloCut 面板中使用 | 运行条件 |
-| --- | --- | --- |
-| 对场景网格或 OBJ 做 GPU 重建，再导回 Blender | 检查环境 → 启动桥接 → 处理 OBJ → 导入结果 | Windows、Ubuntu WSL2、支持 CUDA 的 NVIDIA GPU |
-| 生成以四边面为主的新网格，调节目标面数、锐边阈值和自适应程度 | 智能重拓扑 · AutoRemesher → Regenerate | Windows x64、外部 AutoRemesher CLI |
-| 批量降低三角面数，保护 UV 接缝、材质边界和锐边 | 属性感知 QEM | Windows x64、qem.dll |
-| 平滑局部凹凸或边链，利用选区、遮罩和边界锁定控制范围 | 智能重网格 · ForgePolish | Blender 4.2 及以上 |
+自动部署 WSL2 运行环境和全部依赖,无需手动配环境
+完整报错日志文档,部署失败可快速定位与修复
+<img width="1289" height="364" alt="屏幕截图 2026-12-19 173550" src="https://github.com/user-attachments/assets/217d04b1-4c95-4c29-8343-65d492633477" />
+
+
+🩹 拓扑修复(CelloCut)
+
+把水密重划分当作体积划分问题,而非局部表面修补:给每个四面体单元打 interior/exterior 标签,直接构造性地导出水密表面
+处理孔洞、自相交、非流形、单层薄壁等歧义结构,输出全局一致的内外判定
+论文对齐默认参数:512³ UDF 网格、epsilon=1/512、decimate_ratio=0.95、lambda_fill=20
+<img width="4588" height="5403" alt="a7bbb8b0c3c805721c2ccbba91616203" src="https://github.com/user-attachments/assets/dfa3575f-fae0-487f-803b-ee2c100cb8c2" />
+
+✂️ 减面 · 重拓扑 · 抛光
+
+属性感知 QEM 减面:减面时保留 UV / 法线 / 颜色等属性边界
+<img width="3398" height="4590" alt="b7d269f66c7bc22cad38ee66dd9c601b" src="https://github.com/user-attachments/assets/6ecf6f80-c653-43a9-9135-c7291d679f4f" />
+
+智能重拓扑·AutoRemesher将减面后的三角形网格重拓扑为平整的四边形网格
+<img width="1440" height="1920" alt="0f2b0959c2920295420ad0fd772437cb" src="https://github.com/user-attachments/assets/bcd8e79e-e61d-4c5a-a143-3ef8f60e67f2" />
+
+可选体积保持/表面收缩模式
+边链/框选区/默认整体表面抛光
+<img width="3442" height="4590" alt="8bbe668ae0582816ddb7799679a9e5eb" src="https://github.com/user-attachments/assets/35f0583d-2077-4b39-8064-b4871c22bc30" />
+
+提供单模型与批量推理的简洁 Python 入口
+
 
 后三项可独立运行，无需启动 WSL2。重拓扑只输出几何，原物体可在大纲视图中恢复。QEM 和抛光会修改基础网格，请先保存工程。目标面数是近似值。
+
 
 ## 从源码安装
 
